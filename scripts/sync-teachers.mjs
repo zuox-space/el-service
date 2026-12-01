@@ -130,6 +130,16 @@ function normalizeClass(raw) {
     return { name: `${grade}${letter}`, grade, letter, original: value };
 }
 
+/**
+ * Ключ класса для сопоставления с БД: «3-К» и «3К» — один класс.
+ * В АИС встречаются дефисы, в ручных классах — нет.
+ */
+function classKey(name) {
+    return String(name ?? "")
+        .replace(/[\s\u00A0]+/g, "")
+        .replace(/[-–—]/g, "")
+        .toUpperCase();
+}
 function parseClassList(classStr) {
     const value = String(classStr ?? "").trim();
     if (!value || value === "нет" || value === "null") return { classes: [], invalid: [] };
@@ -297,7 +307,7 @@ async function main() {
     const rolesByUser = new Map(users.map(user => [user.id, new Set(user.userRoles.map(role => role.roleId))]));
     const userByExternalId = new Map(users.filter(user => user.externalId).map(user => [user.externalId, user]));
     const userByEmail = new Map(users.map(user => [user.email.toLowerCase(), user]));
-    const classByName = new Map(classes.map(cls => [cls.name, cls]));
+    const classByName = new Map(classes.map(cls => [classKey(cls.name), cls]));
 
     // Кто претендует на классы — нужно, чтобы не перекидывать владельца туда-сюда
     const claims = new Map();
@@ -482,7 +492,7 @@ async function main() {
         }
 
         // Роли, которыми управляет синхронизация: сотрудник всегда, классный — по классам
-        const desiredNames = new Set(record.desired.map(cls => cls.name));
+        const desiredNames = new Set(record.desired.map(cls => classKey(cls.name)));
         const hasClasses = desiredNames.size > 0;
 
         await ensureRole(user.id, EMPLOYEE, true);
@@ -510,7 +520,7 @@ async function main() {
                         },
                     });
                     createdClass.id = row.id;
-                    classByName.set(row.name, row);
+                    classByName.set(classKey(row.name), row);
                 }
                 await setClassOwner(createdClass, user.id, { created: true });
                 assignedClassCount.set(user.id, (assignedClassCount.get(user.id) ?? 0) + 1);
@@ -576,7 +586,7 @@ async function main() {
             : user.ownedClasses;
 
         for (const ownedClass of owned) {
-            if (!desiredNames.has(ownedClass.name)) {
+            if (!desiredNames.has(classKey(ownedClass.name))) {
                 await releaseClass(ownedClass, user.id, "класс изменился");
             }
         }
