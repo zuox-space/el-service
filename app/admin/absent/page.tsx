@@ -4,7 +4,7 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
 import { useSession } from "next-auth/react";
-import { Download, FileText, HelpCircle, Plane, RefreshCw, Thermometer, Trophy } from "lucide-react";
+import { BookOpen, Download, FileText, HelpCircle, Plane, RefreshCw, Thermometer, Trophy } from "lucide-react";
 import {
     Badge,
     Button,
@@ -40,6 +40,7 @@ const REASONS = [
     { id: "other", label: "Причина неясна", tone: "neutral" as const, Icon: HelpCircle },
     { id: "vacation", label: "В отпуске", tone: "info" as const, Icon: Plane },
     { id: "competition", label: "Соревнования", tone: "accent" as const, Icon: Trophy },
+    { id: "homeschool", label: "Надомное обучение", tone: "info" as const, Icon: BookOpen },
 ];
 
 const reasonLabel = (id: string) => REASONS.find(reason => reason.id === id)?.label ?? id;

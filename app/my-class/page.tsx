@@ -10,6 +10,7 @@ import {
     Archive,
     ArrowLeft,
     BarChart3,
+    BookOpen,
     CheckCircle,
     ChevronDown,
     ChevronUp,
@@ -105,6 +106,7 @@ const ABSENCE_REASONS: Record<
     other: { label: "Причина неясна", Icon: HelpCircle, tone: "neutral" },
     vacation: { label: "В отпуске", Icon: Plane, tone: "info" },
     competition: { label: "Соревнования", Icon: Trophy, tone: "accent" },
+    homeschool: { label: "Надомное обучение", Icon: BookOpen, tone: "info" },
 };
 
 const absenceReason = (id: string) =>

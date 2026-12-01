@@ -32,6 +32,7 @@ const ABSENCE_REASONS = [
     { value: "other", label: "Причина неясна" },
     { value: "vacation", label: "В отпуске" },
     { value: "competition", label: "Соревнования" },
+    { value: "homeschool", label: "Надомное обучение" },
 ];
 
 interface Student {

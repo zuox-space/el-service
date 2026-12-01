@@ -63,6 +63,7 @@ const REASON_LABEL: Record<string, string> = {
     family: "По заявлению родителей",
     vacation: "В отпуске",
     competition: "Соревнования",
+    homeschool: "Надомное обучение",
     other: "Причина неясна",
     unknown: "Не указана",
 };

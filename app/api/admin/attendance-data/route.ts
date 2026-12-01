@@ -156,7 +156,7 @@ export async function GET(req: NextRequest) {
             totalStudents: 0,
             totalPresent: 0,
             totalAbsent: 0,
-            byReason: { sick: 0, family: 0, other: 0, vacation: 0, competition: 0 },
+            byReason: { sick: 0, family: 0, other: 0, vacation: 0, competition: 0, homeschool: 0 },
             byBuilding: {
                 tiger: { total: 0, present: 0, absent: 0 },
                 turtle: { total: 0, present: 0, absent: 0 },
