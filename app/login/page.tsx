@@ -5,7 +5,7 @@ import { Suspense } from "react";
 import { signIn, signOut, useSession } from "next-auth/react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useState } from "react";
-import { LogOut, School, ArrowRight, RefreshCw } from "lucide-react";
+import { LogOut, School, ArrowRight, RefreshCw, Snowflake } from "lucide-react";
 import yandex from './yandex-logo-rus 1.svg'
 import Image from "next/image";
 import logo1298 from './logo.png'
@@ -164,13 +164,17 @@ function LoginForm() {
 
   return (
     <div className="min-h-screen flex items-center justify-center p-4 bg-bg">
-      <div className="bg-surface border border-border shadow-card rounded-2xl shadow-2xl p-8 max-w-md w-full border border-border">
+      <div className="newyear-card min-w-0 bg-surface border border-border shadow-card rounded-2xl shadow-2xl p-8 max-w-md w-full border border-border">
         <div className="text-center mb-8">
-          <div className="w-20 h-20 surface-accent bg-accent-solid rounded-full flex items-center justify-center mx-auto mb-4">
+          <div className="newyear-logo w-20 h-20 surface-accent bg-accent-solid rounded-full flex items-center justify-center mx-auto mb-4">
             <Image src={logo1298} className="text-fg" width={100} height={100} alt="1"/>
           </div>
           <h1 className="text-3xl font-bold text-fg mb-2">Электронный пропуск</h1>
           <p className="text-fg-muted text-sm">Система учёта выхода учеников</p>
+          <span className="newyear-badge mt-3">
+            <Snowflake size={14} aria-hidden />
+            С Новым годом!
+          </span>
         </div>
 
         {error === "AccessDenied" && (

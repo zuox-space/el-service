@@ -33,7 +33,7 @@ export function EmployeeHeader({
     onLogout: () => void;
 }) {
     return (
-        <header className="sticky top-0 z-40 border-b border-border bg-bg/95 backdrop-blur-sm">
+        <header className="newyear-header sticky top-0 z-40 border-b border-border bg-bg/95 backdrop-blur-sm">
             <div className="mx-auto flex h-14 w-full max-w-5xl items-center gap-1.5 px-3">
                 {home ? (
                     <Link
@@ -41,7 +41,7 @@ export function EmployeeHeader({
                         className="flex min-w-0 items-center gap-2 rounded-control px-1 py-1 transition-colors hover:bg-surface-hover"
                         aria-label="Электронный пропуск — на главную"
                     >
-                        <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-control bg-accent-solid text-accent-fg">
+                        <span className="newyear-logo flex h-8 w-8 shrink-0 items-center justify-center rounded-control bg-accent-solid text-accent-fg">
                             <School size={18} aria-hidden />
                         </span>
                         <span className="min-w-0 truncate text-sm font-semibold text-fg">

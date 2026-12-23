@@ -53,6 +53,14 @@
   --color-info: #60a5fa;
   --color-info-soft: rgb(96 165 250 / 0.14);
 
+  /* --- Зимние акценты: золото, красный и лёд --- */
+  --color-holiday-gold: #f2c14e;
+  --color-holiday-gold-soft: rgb(242 193 78 / 0.14);
+  --color-holiday-red: #e05a5a;
+  --color-holiday-red-soft: rgb(224 90 90 / 0.12);
+  --color-holiday-ice: #b9e6ff;
+  --color-snow: #f4fbff;
+
   /* --- Служебное --- */
   --color-backdrop: rgb(0 22 33 / 0.66);
   --color-ring: #1ad509;
@@ -91,7 +99,8 @@
   --gradient-accent: linear-gradient(180deg, #1ad509, #0e8a06);
   --gradient-page:
     radial-gradient(1100px 520px at 12% -8%, #0a5a7d 0%, transparent 62%),
-    radial-gradient(900px 460px at 100% 0%, #05496a 0%, transparent 58%);
+    radial-gradient(900px 460px at 100% 0%, #05496a 0%, transparent 58%),
+    radial-gradient(620px 380px at 50% 108%, rgb(224 90 90 / 0.08) 0%, transparent 68%);
 }
 
 /* ---------------------------------------------------------------------------
@@ -129,6 +138,13 @@ html[data-theme="light"] {
   --color-info: #2b6cb0;
   --color-info-soft: #e4f1f9;
 
+  --color-holiday-gold: #a16207;
+  --color-holiday-gold-soft: #fbf0d2;
+  --color-holiday-red: #b02b2b;
+  --color-holiday-red-soft: #fbe9e9;
+  --color-holiday-ice: #4b8fb5;
+  --color-snow: #86bad6;
+
   --color-backdrop: rgb(6 34 47 / 0.42);
   --color-ring: #15803d;
   --color-skeleton: #dfeaf3;
@@ -151,7 +167,8 @@ html[data-theme="light"] {
   --gradient-accent: linear-gradient(180deg, #1b9a45, #15803d);
   --gradient-page:
     radial-gradient(900px 460px at 10% -10%, #dcf0fb 0%, transparent 60%),
-    radial-gradient(800px 420px at 100% 0%, #e6f6fe 0%, transparent 55%);
+    radial-gradient(800px 420px at 100% 0%, #e6f6fe 0%, transparent 55%),
+    radial-gradient(620px 380px at 50% 108%, rgb(224 90 90 / 0.06) 0%, transparent 68%);
 }
 
 /* ============================================================================
@@ -523,5 +540,135 @@ input[type="date"]:invalid::-webkit-datetime-edit {
   }
   .scroll-panel::-webkit-scrollbar-thumb {
     border-width: 2px;
+  }
+}
+
+/* ============================================================================
+   НОВОГОДНЕЕ ОФОРМЛЕНИЕ
+   Золото и красный — только акценты; функциональные цвета остаются прежними.
+   ============================================================================ */
+.newyear-header {
+  border-bottom-color: color-mix(in srgb, var(--color-holiday-gold) 34%, var(--color-border));
+}
+
+.newyear-header::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 2px;
+  pointer-events: none;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    color-mix(in srgb, var(--color-holiday-gold) 75%, transparent),
+    color-mix(in srgb, var(--color-holiday-red) 55%, transparent),
+    transparent
+  );
+  opacity: 0.8;
+}
+
+.newyear-logo {
+  box-shadow:
+    0 0 0 1px color-mix(in srgb, var(--color-holiday-gold) 55%, transparent),
+    0 0 18px color-mix(in srgb, var(--color-holiday-gold) 16%, transparent);
+}
+
+.newyear-card {
+  position: relative;
+  border-color: color-mix(in srgb, var(--color-holiday-gold) 30%, var(--color-border));
+}
+
+.newyear-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  pointer-events: none;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    color-mix(in srgb, var(--color-holiday-gold) 75%, transparent),
+    color-mix(in srgb, var(--color-holiday-red) 55%, transparent),
+    transparent
+  );
+  opacity: 0.8;
+}
+
+.newyear-hero {
+  background-image:
+    linear-gradient(118deg, color-mix(in srgb, var(--color-holiday-gold) 10%, transparent), transparent 32%),
+    linear-gradient(118deg, transparent 65%, color-mix(in srgb, var(--color-holiday-red) 8%, transparent)),
+    var(--gradient-card);
+}
+
+.newyear-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  flex-shrink: 0;
+  padding: 0.3rem 0.65rem;
+  border: 1px solid color-mix(in srgb, var(--color-holiday-gold) 45%, transparent);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--color-holiday-gold) 12%, transparent);
+  color: var(--color-holiday-gold);
+  font-size: 0.7rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* Снегопад: слой выше фона страниц, но ниже шапки, навигации и модалок. */
+.snow-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  overflow: hidden;
+  pointer-events: none;
+  user-select: none;
+  contain: strict;
+}
+
+.snowflake {
+  position: absolute;
+  top: -12%;
+  width: var(--snow-size);
+  height: var(--snow-size);
+  color: var(--color-snow);
+  opacity: var(--snow-opacity);
+  filter: drop-shadow(0 0 5px color-mix(in srgb, var(--color-snow) 35%, transparent));
+  will-change: transform;
+  animation: snow-fall var(--snow-duration) linear infinite;
+  animation-delay: var(--snow-delay);
+}
+
+@keyframes snow-fall {
+  0% {
+    transform: translate3d(0, -12vh, 0) rotate(0deg);
+  }
+  100% {
+    transform: translate3d(var(--snow-drift), 112vh, 0) rotate(360deg);
+  }
+}
+
+@media (max-width: 640px) {
+  .snowflake {
+    --snow-opacity: 0.14 !important;
+  }
+
+  .snowflake:nth-child(n + 13) {
+    display: none;
+  }
+
+  .newyear-hero .newyear-badge {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .snow-layer {
+    display: none;
   }
 }

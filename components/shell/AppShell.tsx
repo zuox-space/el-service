@@ -80,7 +80,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
 
                 <div className={cn("flex min-h-dvh flex-col transition-[padding] duration-150", contentPadding)}>
                     {showHeader && (
-                        <header className="sticky top-0 z-20 border-b border-border bg-bg/95 shadow-card backdrop-blur-sm">
+                        <header className="newyear-header sticky top-0 z-20 border-b border-border bg-bg/95 shadow-card backdrop-blur-sm">
                             <div className="mx-auto flex h-14 w-full max-w-[1440px] items-center gap-2 px-4">
                                 {pathname !== "/admin" && (
                                     <Link

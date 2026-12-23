@@ -4,6 +4,7 @@ import { ThemeProvider } from "@/components/theme/ThemeProvider";
 import { ToastProvider } from "@/components/ui/kit/Toast";
 import { AccessProvider } from "@/components/access/AccessProvider";
 import { GlobalQuickActions } from "@/components/ui/GlobalQuickActions";
+import { Snowflakes } from "@/components/ui/Snowflakes";
 import { THEME_INIT_SCRIPT } from "@/lib/theme";
 import "./globals.css";
 
@@ -52,6 +53,7 @@ export default function RootLayout({
           <Providers>
             <AccessProvider>
               <ToastProvider>
+                <Snowflakes />
                 {children}
                 <GlobalQuickActions />
               </ToastProvider>

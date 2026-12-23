@@ -11,6 +11,7 @@ import {
     LayoutGrid,
     School,
     ShieldCheck,
+    Snowflake,
 } from "lucide-react";
 import { Badge, Button, Card, EmptyState, Skeleton } from "@/components/ui/kit";
 import { EmployeeHeader } from "@/components/shell/EmployeeHeader";
@@ -131,15 +132,30 @@ export default function PortalPage() {
             />
 
             <main className="mx-auto w-full max-w-5xl space-y-4 px-4 py-5">
-                <Card padding="md" className="relative overflow-hidden">
+                <Card padding="md" className="newyear-hero newyear-card relative overflow-hidden">
                     <div
                         className="pointer-events-none absolute -right-10 -top-10 h-40 w-40 rounded-full bg-accent/10 blur-2xl"
                         aria-hidden
                     />
-                    <p className="text-xs uppercase tracking-wide text-fg-subtle">Электронные сервисы школы</p>
-                    <h1 className="mt-1 text-xl font-semibold text-fg sm:text-2xl">
-                        Здравствуйте, {shortName(data?.user.name ?? session.user.name)}
-                    </h1>
+                    <div
+                        className="pointer-events-none absolute -bottom-16 left-1/3 h-36 w-36 rounded-full bg-holiday-red/10 blur-2xl"
+                        aria-hidden
+                    />
+                    <div className="relative flex items-start justify-between gap-3">
+                        <div className="min-w-0">
+                            <p className="flex items-center gap-1.5 text-xs uppercase tracking-wide text-fg-subtle">
+                                <Snowflake size={13} className="text-holiday-gold" aria-hidden />
+                                Электронные сервисы школы
+                            </p>
+                            <h1 className="mt-1 truncate text-xl font-semibold text-fg sm:text-2xl">
+                                Здравствуйте, {shortName(data?.user.name ?? session.user.name)}
+                            </h1>
+                        </div>
+                        <span className="newyear-badge hidden sm:inline-flex">
+                            <Snowflake size={14} aria-hidden />
+                            С Новым годом!
+                        </span>
+                    </div>
                 </Card>
 
                 {error && (
@@ -164,7 +180,7 @@ export default function PortalPage() {
                             {hasMyClass && (
                                 <Link
                                     href="/my-class"
-                                    className="group block rounded-card border border-dashed border-border bg-surface p-3 shadow-card transition-colors hover:border-accent/50 hover:bg-surface-hover"
+                                    className="newyear-card group block rounded-card border border-dashed border-border bg-surface p-3 shadow-card transition-colors hover:border-accent/50 hover:bg-surface-hover"
                                 >
                                     <div className="flex items-start gap-3">
                                         <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-control bg-accent-soft text-accent-text">
@@ -195,7 +211,7 @@ export default function PortalPage() {
                             {hasSeating && (
                                 <Link
                                     href="/seating"
-                                    className="group block rounded-card border border-dashed border-border bg-surface p-3 shadow-card transition-colors hover:border-accent/50 hover:bg-surface-hover"
+                                    className="newyear-card group block rounded-card border border-dashed border-border bg-surface p-3 shadow-card transition-colors hover:border-accent/50 hover:bg-surface-hover"
                                 >
                                     <div className="flex items-start gap-3">
                                         <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-control bg-accent-soft text-accent-text">
@@ -230,7 +246,7 @@ export default function PortalPage() {
                         </h2>
                         <Link
                             href="/keys"
-                            className="group block rounded-card border border-dashed border-border bg-surface p-3 shadow-card transition-colors hover:border-accent/50 hover:bg-surface-hover"
+                            className="newyear-card group block rounded-card border border-dashed border-border bg-surface p-3 shadow-card transition-colors hover:border-accent/50 hover:bg-surface-hover"
                         >
                             <div className="flex items-start gap-3">
                                 <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-control bg-accent-soft text-accent-text">
@@ -263,7 +279,7 @@ export default function PortalPage() {
                         </h2>
                         <Link
                             href="/admin"
-                            className="group block rounded-card border border-dashed border-border bg-surface p-3 shadow-card transition-colors hover:border-accent/50 hover:bg-surface-hover"
+                            className="newyear-card group block rounded-card border border-dashed border-border bg-surface p-3 shadow-card transition-colors hover:border-accent/50 hover:bg-surface-hover"
                         >
                             <div className="flex items-start gap-3">
                                 <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-control bg-accent-soft text-accent-text">
@@ -291,7 +307,7 @@ export default function PortalPage() {
                     </section>
                 )}
                 {!hasMyClass && !hasKeys && !hasAdminServices && (
-                    <Card padding="none">
+                    <Card padding="none" className="newyear-card">
                         <EmptyState
                             icon={School}
                             title="Сервисы пока не назначены"
